@@ -21,7 +21,11 @@
     "test:templates": "node --test tests/templates.test.js",
     "test:browser-ui": "node --test tests/browser-ui.test.js",
     "test:integration": "node --test tests/integration.test.js",
-    "test:smoke": "./scripts/run-smoke-tests.sh"
+    "test:smoke": "./scripts/run-smoke-tests.sh",
+    "compress:model": "node tools/model-compress.js",
+    "test:compression": "node --test tests/model-compress.test.js",
+    "benchmark:compression": "node scripts/benchmark-model-compress.js",
+    "rehearse:bitsolfs": "node scripts/rehearse-bitsolfs.js"
   },
   "keywords": [
     "bitcoin",

@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><style>body{margin:0;}</style></head><body><div id="scene"></div><script>
+const _dbg=new URLSearchParams(window.location.search).has('debug');
+const _log=(...a)=>{if(_dbg)console.log('[OCM]',...a);};
+td='H4sIAAAAAAACE21TXU/bMBR951eE7qG2ZnkuXStE1EkV4kMblRAF8QA8uPEN8ZbYmeMCBfW/z04Ty8DyYMX3nnPuufZ1vlaZlVoleV5yC8e8LFc8+3OAcPK2lySZVo1NhKyOtYBk1qFoY82p0dXNIeoCj2v1KuvlRmVIwXNyI5U9nBvDN6hdae7QiFu9QmKMMa14jVBWcIOT2Y/E/1C/+CJzixj2XxrK28IA/Gw6C50Z2tSltGh4r4b4bvKQ7gW4zqq+jWVmZG0daRAFEU4HEdz5DTChs3UFytLMgGvrpAS/Q8OmBQxbTwFPpVJgzq8XF455F5kkny080N9aKjRI79WgVQmVVlpsKK9rUOK4kKVAQd/htnl/Pe/8v+2cG8cBA2bmj/z6/OrkhN7C6uziqoujN66s5KXkzdE+2+K0J9AG7FK+AnqWSujnXSO3UtiCxJFzkI+FjWkFd8kFrykovipBzPZZuvPSZKAgMrL0e4RJxiswPEpcgmlqcE09uWHzOfR9Qj75+PbZBxmREWM43SnSWjfSn4zvBTHC6JRMGJ3gzg+vVtId74VnRtXnURixl/GYsemUtLy2A8qFQDG31ys/CF266wwyefv1Blvoe38jn4tLlLH2I+gKrNlE8tfarJtfStuzLodGjByQA+ZWRqbkEJPKDahxtxuxFtAUS8uV4EYsujRyw1Jqc7Rzybk7awO5cYd4tD/aYmL7Sh90UO8qFIr9BxZOw4hyJT3UjaeBv2to7LwNuNSpL4e6PE4DmRptWwB9+TpjlI3+l9p0qTCFux/UmunmC2/De3KVzWYJpRsxbdDgSwsb4HdPLEgJXXVvHKfB/nbvHwVmoesVBQAA';
+function fflateCallback(){
+_log('Decompressing user code...');
+try{
+newS=document.createElement('script');
+newS.innerHTML=fflate.strFromU8(fflate.gunzipSync(new Uint8Array(Array.from(atob(td)).map((char)=>char.charCodeAt(0)))))+";fflateCallback2()";
+document.body.appendChild(newS);
+_log('User code loaded successfully');
+}catch(e){console.error('[OCM] Decompression failed:',e);}}
+(async function(){
+try{
+_log('Fetching OCM Dimensions inscription...');
+response=await fetch(`https://ordinals.com/content/2dbdf9ebbec6be793fd16ae9b797c7cf968ab2427166aaf390b90b71778266abi0`);
+if(!response.ok)throw new Error(`Fetch failed: ${response.status}`);
+hl=await response.text();
+_log('OCM Dimensions loaded, extracting libraries...');
+hlL=hl.split("\n");
+fflateS=hlL[28];
+d3S=hlL[32];
+_log('fflate line:',28,', Three.js line:',32);
+ffCS="fflateCallback();";
+newS=document.createElement('script');
+newS.innerHTML=[fflateS,d3S,ffCS].join(";\n");
+document.body.appendChild(newS);
+}catch(e){console.error('[OCM] Failed to load libraries:',e);document.body.innerHTML='<pre style="color:red;padding:20px;">Error loading inscription libraries. Check console for details.</pre>';}})();
+</script></body></html>

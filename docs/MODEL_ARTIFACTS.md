@@ -59,3 +59,9 @@ bytes unless the license allows it.
 Run focused tests with `npm run test:model`. All commands also work as
 `node tools/model-cli.js <command>`.
 
+
+## Adaptive streaming compression (CLAWD OCM-C)
+
+For larger artifacts and codec selection, see [Model compression](MODEL_COMPRESSION.md).
+The original model-pack/receipt CLI remains unchanged.
+

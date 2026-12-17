@@ -25,7 +25,10 @@
     "compress:model": "node tools/model-compress.js",
     "test:compression": "node --test tests/model-compress.test.js",
     "benchmark:compression": "node scripts/benchmark-model-compress.js",
-    "rehearse:bitsolfs": "node scripts/rehearse-bitsolfs.js"
+    "rehearse:bitsolfs": "node scripts/rehearse-bitsolfs.js",
+    "gguf:profile": "node tools/gguf-pack.js",
+    "test:gguf-profile": "node --test tests/gguf-profile.test.js",
+    "benchmark:pinned": "node scripts/benchmark-pinned-model.js"
   },
   "keywords": [
     "bitcoin",

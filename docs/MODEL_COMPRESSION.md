@@ -165,3 +165,8 @@ base model/delta can save storage only if the exact base is independently
 available and pinned; it isn't a fully on-chain model unless every required
 base byte is also on chain. None of these transformations is implemented or
 claimed by OCM-C v1.
+
+
+## Tensor-aware experiment
+
+See [GGUF tensor profile and pinned model benchmark](GGUF_PROFILE.md) for the additive comparative profile built on this unchanged v1 container.
